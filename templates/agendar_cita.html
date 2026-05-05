@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Agendar Cita{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0"><i class="bi bi-calendar-plus"></i> Agendar Nueva Cita</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" action="{{ url_for('agendar_cita') }}">
+                    {{ form.hidden_tag() }}
+                    
+                    <div class="mb-3">
+                        {{ form.fecha.label(class="form-label") }}
+                        {{ form.fecha(class="form-control") }}
+                        {% if form.fecha.errors %}
+                            <div class="text-danger">
+                                {% for error in form.fecha.errors %}<small>{{ error }}</small>{% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ form.hora.label(class="form-label") }}
+                        {{ form.hora(class="form-control") }}
+                        {% if form.hora.errors %}
+                            <div class="text-danger">
+                                {% for error in form.hora.errors %}<small>{{ error }}</small>{% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ form.servicio.label(class="form-label") }}
+                        {{ form.servicio(class="form-select") }}
+                        {% if form.servicio.errors %}
+                            <div class="text-danger">
+                                {% for error in form.servicio.errors %}<small>{{ error }}</small>{% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="mb-3">
+                        {{ form.notas.label(class="form-label") }}
+                        {{ form.notas(class="form-control", rows="3") }}
+                    </div>
+                    
+                    {{ form.submit(class="btn btn-success w-100") }}
+                </form>
+                
+                <div class="text-center mt-3">
+                    <a href="{{ url_for('mis_citas') }}" class="btn btn-outline-secondary">
+                        <i class="bi bi-arrow-left"></i> Ver mis citas
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
