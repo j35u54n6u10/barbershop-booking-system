@@ -1,19 +1,53 @@
-<head>
-    <title>{{ title }}</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+{% extends "base.html" %}
 
-<body>
-    <div class="App">
-        <header class="App-header">
-            <img src="{{ url_for('static', filename='Octocat.png') }}" class="App-logo" alt="logo" />
-            <p>
-                GitHub Codespaces <span class="heart">♥️</span> Flask
-            </p>
-            <p class="small">
-                Edit <code>templates/index.html</code> and refresh to see your changes!
-            </p>
-        </header>
+{% block content %}
+<div class="row mt-5">
+    <div class="col-md-8 mx-auto text-center">
+        <h1 class="display-4 mb-4">
+            <i class="bi bi-scissors text-primary"></i> Bienvenido a Barbería Simón Montilla
+        </h1>
+        <p class="lead">Sistema moderno de gestión de citas para una experiencia excepcional</p>
+        
+        {% if not current_user.is_authenticated %}
+        <div class="mt-5">
+            <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg me-3">
+                <i class="bi bi-person-plus"></i> Registrarse
+            </a>
+            <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-lg">
+                <i class="bi bi-box-arrow-in-right"></i> Iniciar Sesión
+            </a>
+        </div>
+        {% endif %}
     </div>
-</body>
+</div>
 
-</html>
+<div class="row mt-5">
+    <div class="col-md-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <i class="bi bi-calendar-check display-1 text-primary"></i>
+                <h5 class="card-title mt-3">Agenda tu Cita</h5>
+                <p class="card-text">Programa tu visita de manera rápida y sencilla</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <i class="bi bi-bell display-1 text-success"></i>
+                <h5 class="card-title mt-3">Recordatorios</h5>
+                <p class="card-text">Recibe notificaciones de tus citas programadas</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center h-100">
+            <div class="card-body">
+                <i class="bi bi-star display-1 text-warning"></i>
+                <h5 class="card-title mt-3">Servicios Premium</h5>
+                <p class="card-text">Disfruta de los mejores servicios de barbería</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

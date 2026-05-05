@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Gestión de Citas - Admin{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-12">
+        <div class="card shadow">
+            <div class="card-header bg-dark text-white">
+                <h4 class="mb-0"><i class="bi bi-kanban"></i> Panel de Administración - Gestión de Citas</h4>
+            </div>
+            <div class="card-body">
+                <!-- Filtros -->
+                <div class="row mb-4">
+                    <div class="col-md-12">
+                        <div class="btn-group" role="group">
+                            <a href="{{ url_for('admin_citas', estado='Todas') }}" 
+                               class="btn btn-outline-primary {% if filtro_actual == 'Todas' %}active{% endif %}">
+                                <i class="bi bi-list"></i> Todas
+                            </a>
+                            <a href="{{ url_for('admin_citas', estado='Pendiente') }}" 
+                               class="btn btn-outline-warning {% if filtro_actual == 'Pendiente' %}active{% endif %}">
+                                <i class="bi bi-clock"></i> Pendientes
+                            </a>
+                            <a href="{{ url_for('admin_citas', estado='Realizada') }}" 
+                               class="btn btn-outline-success {% if filtro_actual == 'Realizada' %}active{% endif %}">
+                                <i class="bi bi-check-circle"></i> Realizadas
+                            </a>
+                            <a href="{{ url_for('admin_citas', estado='Cancelada') }}" 
+                               class="btn btn-outline-danger {% if filtro_actual == 'Cancelada' %}active{% endif %}">
+                                <i class="bi bi-x-circle"></i> Canceladas
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                {% if citas %}
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>#</th>
+                                <th>Cliente</th>
+                                <th>Teléfono</th>
+                                <th>Fecha</th>
+                                <th>Hora</th>
+                                <th>Servicio</th>
+                                <th>Notas</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for cita in citas %}
+                            <tr>
+                                <td>{{ cita.id }}</td>
+                                <td>{{ cita.cliente.nombre }}</td>
+                                <td>{{ cita.cliente.telefono }}</td>
+                                <td>{{ cita.fecha.strftime('%d/%m/%Y') }}</td>
+                                <td>{{ cita.hora.strftime('%H:%M') }}</td>
+                                <td>{{ cita.servicio }}</td>
+                                <td>{{ cita.notas or '-' }}</td>
+                                <td>
+                                    {% if cita.estado == 'Pendiente' %}
+                                        <span class="badge bg-warning text-dark">Pendiente</span>
+                                    {% elif cita.estado == 'Realizada' %}
+                                        <span class="badge bg-success">Realizada</span>
+                                    {% else %}
+                                        <span class="badge bg-danger">Cancelada</span>
+                                    {% endif %}
+                                </td>
+                                <td>
+                                    {% if cita.estado == 'Pendiente' %}
+                                    <div class="btn-group" role="group">
+                                        <a href="{{ url_for('completar_cita', cita_id=cita.id) }}" 
+                                           class="btn btn-sm btn-success"
+                                           onclick="return confirm('¿Marcar como realizada?')">
+                                            <i class="bi bi-check"></i>
+                                        </a>
+                                        <a href="{{ url_for('cancelar_cita', cita_id=cita.id) }}" 
+                                           class="btn btn-sm btn-danger"
+                                           onclick="return confirm('¿Cancelar esta cita?')">
+                                            <i class="bi bi-x"></i>
+                                        </a>
+                                    </div>
+                                    {% else %}
+                                        <span class="text-muted">-</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div class="alert alert-info text-center">
+                    <i class="bi bi-info-circle"></i> No hay citas registradas con el filtro seleccionado.
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
